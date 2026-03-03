@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Занятие 5: Финальный сетевой тренажер</title>
+    <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Занятие 5: Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif;background: #f4f7f6;display: flex; flex-direction: column;align-items: center; padding: 20px; margin: 0;}
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 900px; text-align: center; }
+        .controls { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; align-items: flex-end;}
+        button { padding: 12px 20px; cursor: pointer;border: none;border-radius: 8px;font-weight: 600;transition: 0.3s;}
+        button:disabled { background: #ccc !important; cursor: not-allowed;transform: none !important; }
+        .btn-get    { background: #007bff; color: white; }.btn-random { background: #fd7e14; color: white; }  .btn-post   { background: #28a745; color: white; }.btn-clear  { background: #6c757d; color: white; }
+        .btn-delete { background: #dc3545; color: white; font-size: 0.9em; padding: 6px 12px; }.btn-comments { background: #6610f2; color: white; font-size: 0.9em; padding: 6px 12px; }
+        button:hover:not(:disabled) { opacity: 0.9; transform: translateY(-2px); }
+        input, textarea {padding: 10px;border: 1px solid #ddd;border-radius: 6px;font-size: 1em;width: 100%;max-width: 380px;box-sizing: border-box;}
+        textarea { min-height: 80px; resize: vertical; }
+        #search { max-width: 320px; }
+        #loader {display: none; margin: 30px 0; font-size: 18px; color: #007bff; font-weight: bold;}
+        #postsContainer { width: 100%; text-align: left;margin-top: 20px;display: grid;grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));gap: 20px; }
+        .post-item {background: #fff; border: 1px solid #eee; padding: 18px; border-radius: 10px; border-left: 5px solid #007bff; position: relative;box-shadow: 0 2px 8px rgba(0,0,0,0.06);}
+        .post-item h4 { margin: 8px 0 12px;text-transform: capitalize; color: #222;}
+        .post-meta {font-size: 11px; color: #007bff;font-weight: bold;text-transform: uppercase; letter-spacing: 0.5px;margin-bottom: 8px;}
+        .post-actions {margin-top: 12px;display: flex;gap: 10px;flex-wrap: wrap;}
+        .comments-list {margin-top: 16px;padding: 12px;background: #f8f9fa;border-radius: 6px;font-size: 0.95em;color: #444;}
+        .comment {margin: 10px 0;padding-bottom: 10px;border-bottom: 1px solid #eee;}
+        .comment:last-child { border-bottom: none; }
+        .error-message { color: #dc3545;background: #f8d7da; padding: 12px;border-radius: 8px;border: 1px solid #f5c6cb;margin: 16px 0;}
+        .logs {width: 100%;max-width: 900px;background: #1e1e1e;color: #4af626;padding: 15px;border-radius: 8px;margin-top: 30px;font-family: 'Consolas', monospace;font-size: 13px;height: 160px;overflow-y: auto;border: 2px solid #333; }
+    </style>
+</head>
+<body>
+
+    <h1>Admin Dashboard 🌐</h1>
+        <p>Управление контентом через JSONPlaceholder</p>
+        
+        <div class="controls">
+            <button class="btn-get" onclick="loadPosts()">📥 Загрузить 10 постов</button>
+            <button class="btn-random" onclick="loadRandomPosts()">🎲 Случайное кол-во</button>
+            
+            <form id="postForm" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                <input type="text" id="title" placeholder="Название поста" required>
+                <textarea id="body" placeholder="Текст поста" required></textarea>
+                <button type="submit" class="btn-post">📤 Опубликовать</button>
+            </form>
+
+            <input type="text" id="search" placeholder="Поиск по заголовку...">
+
+            <button class="btn-clear" onclick="clearAll()">🗑️ Очистить всё</button>
+        </div>
+
+        <div id="loader">Соединение с сервером...</div>
+        <div id="errorMessage" class="error-message" style="display:none;"></div>
+        
+        <div id="postsContainer"></div>
+    </div>
+
+    <div class="logs" id="consoleLogs">> Система запущена...<br></div>
+    <script src="script.js"></script>
+</body>
+</html>
